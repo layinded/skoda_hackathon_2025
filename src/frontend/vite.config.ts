@@ -1,9 +1,13 @@
 
-  import { defineConfig } from 'vite';
-  import react from '@vitejs/plugin-react-swc';
-  import path from 'path';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react-swc';
+import path from 'path';
 
-  export default defineConfig({
+const DEFAULT_PORT = Number(process.env.VITE_PORT ?? 5173);
+const SHOULD_OPEN_BROWSER =
+  process.env.DOCKERIZED || process.env.CI ? false : true;
+
+export default defineConfig({
     plugins: [react()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
@@ -53,8 +57,9 @@
       target: 'esnext',
       outDir: 'build',
     },
-    server: {
-      port: 3000,
-      open: true,
-    },
+  server: {
+    host: '0.0.0.0',
+    port: DEFAULT_PORT,
+    open: SHOULD_OPEN_BROWSER,
+  },
   });

@@ -67,6 +67,7 @@ services:
     env_file:
       - ./.env
     environment:
+      DOCKERIZED: "true"
       VITE_API_BASE_URL: ${VITE_API_BASE_URL}
       NODE_ENV: development
     volumes:
@@ -79,7 +80,7 @@ services:
     restart: unless-stopped
     networks:
       - skoda-network
-    command: npm run dev -- --host 0.0.0.0
+    command: npm run dev -- --host 0.0.0.0 --port 5173
 
   adminer:
     image: adminer
